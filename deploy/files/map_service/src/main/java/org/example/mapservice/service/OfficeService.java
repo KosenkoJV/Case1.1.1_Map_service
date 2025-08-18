@@ -2,7 +2,6 @@ package org.example.mapservice.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.mapservice.dto.FloorDto;
-import org.example.mapservice.dto.ObjectDto;
 import org.example.mapservice.dto.OfficeDto;
 import org.example.mapservice.entity.FloorEntity;
 import org.example.mapservice.entity.OfficeEntity;
