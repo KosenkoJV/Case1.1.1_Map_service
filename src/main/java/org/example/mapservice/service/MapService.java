@@ -1,6 +1,8 @@
 package org.example.mapservice.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.mapservice.Exception.BadRequestException;
+import org.example.mapservice.Exception.NotFoundException;
 import org.example.mapservice.dto.MapDto;
 import org.example.mapservice.entity.FloorEntity;
 import org.example.mapservice.entity.FloorMapEntity;
@@ -33,14 +35,16 @@ public class MapService {
     // Загрузка карты
     public MapDto uploadMap(Long floorId, MultipartFile file, BigDecimal scale, String name) throws IOException {
         FloorEntity floor = floorRepository.findById(floorId)
-                .orElseThrow(() -> new RuntimeException("Floor not found"));
+                .orElseThrow(() -> new NotFoundException("Floor not found"));
+
+        if (file == null || file.isEmpty()) throw new BadRequestException("File is missing");
+
         Files.createDirectories(Path.of(storageDir));
         String originalName = (name != null && !name.isEmpty()) ? name : file.getOriginalFilename();
         String filename = System.currentTimeMillis() + "_" + originalName;
         Path filePath = Path.of(storageDir, filename);
-        file.transferTo(filePath); // Сохраняем файл на диск
+        file.transferTo(filePath);
 
-        // Получаем mime-type и размер
         String mimeType = file.getContentType();
         long size = Files.size(filePath);
 
@@ -67,21 +71,14 @@ public class MapService {
     // Скачать файл карты
     public ResponseEntity<Resource> downloadMapResource(Long mapId) throws IOException {
         FloorMapEntity map = floorMapRepository.findById(mapId)
-                .orElseThrow(() -> new RuntimeException("Map not found"));
+                .orElseThrow(() -> new NotFoundException("Map not found"));
 
         Path file = Path.of(map.getFilePath());
-        if (!Files.exists(file)) {
-            throw new RuntimeException("File not found on disk");
-        }
+        if (!Files.exists(file)) throw new NotFoundException("File not found on disk");
 
         Resource resource = new UrlResource(file.toUri());
-        String contentType = map.getMimeType();
-        if (contentType == null) {
-            contentType = Files.probeContentType(file);
-        }
-        if (contentType == null) {
-            contentType = "application/octet-stream";
-        }
+        String contentType = map.getMimeType() != null ? map.getMimeType() : Files.probeContentType(file);
+        if (contentType == null) contentType = "application/octet-stream";
 
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(contentType))

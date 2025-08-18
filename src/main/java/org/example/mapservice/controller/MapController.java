@@ -1,10 +1,7 @@
 package org.example.mapservice.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.mapservice.dto.MapDto;
-import org.example.mapservice.dto.OfficeDto;
-import org.example.mapservice.dto.ObjectDto;
-import org.example.mapservice.dto.ObjectRequest;
+import org.example.mapservice.dto.*;
 import org.example.mapservice.entity.FloorEntity;
 import org.example.mapservice.service.MapService;
 import org.example.mapservice.service.OfficeService;
@@ -40,7 +37,8 @@ public class MapController {
 
     // ===== FLOOR =====
     @PostMapping("/offices/{officeId}/floors")
-    public FloorEntity createFloor(@PathVariable Long officeId, @RequestBody FloorEntity floor) {
+    public FloorDto createFloor(@PathVariable Long officeId,
+                                @RequestBody FloorEntity floor) {
         return officeService.createFloor(officeId, floor);
     }
 

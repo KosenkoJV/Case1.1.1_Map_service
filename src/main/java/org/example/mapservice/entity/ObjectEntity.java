@@ -18,8 +18,9 @@ public class ObjectEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "floor_id", nullable = false)
-    private Long floorId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "floor_id", nullable = false)
+    private FloorEntity floor;
 
     @Column(nullable = false)
     private Double x;

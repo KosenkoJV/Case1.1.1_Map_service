@@ -1,8 +1,11 @@
 package org.example.mapservice.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.mapservice.Exception.BadRequestException;
+import org.example.mapservice.Exception.NotFoundException;
 import org.example.mapservice.dto.ObjectDto;
 import org.example.mapservice.dto.ObjectRequest;
+import org.example.mapservice.entity.FloorEntity;
 import org.example.mapservice.entity.ObjectEntity;
 import org.example.mapservice.repository.FloorRepository;
 import org.example.mapservice.repository.ObjectRepository;
@@ -18,21 +21,19 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ObjectService {
 
-    private final ObjectRepository repo;
-    private final FloorRepository floorRepository;  // репозиторий этажей
+    private final ObjectRepository objectRepo;
+    private final FloorRepository floorRepo;
 
     public ObjectDto create(ObjectRequest req) {
-        if (req.getFloorId() == null) throw new IllegalArgumentException("floorId required");
-        if (req.getX() == null || req.getY() == null) throw new IllegalArgumentException("x,y required");
-        if (req.getType() == null || req.getType().isBlank()) throw new IllegalArgumentException("type required");
+        if (req.getFloorId() == null) throw new BadRequestException("floorId required");
+        if (req.getX() == null || req.getY() == null) throw new BadRequestException("x,y required");
+        if (req.getType() == null || req.getType().isBlank()) throw new BadRequestException("type required");
 
-        boolean exists = floorRepository.existsById(req.getFloorId());
-        if (!exists) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Floor with id " + req.getFloorId() + " not found");
-        }
+        FloorEntity floor = floorRepo.findById(req.getFloorId())
+                .orElseThrow(() -> new RuntimeException("Floor not found"));
 
         ObjectEntity e = ObjectEntity.builder()
-                .floorId(req.getFloorId())
+                .floor(floor)
                 .x(req.getX())
                 .y(req.getY())
                 .type(req.getType().toUpperCase())
@@ -40,35 +41,50 @@ public class ObjectService {
                 .createdAt(Instant.now())
                 .build();
 
-        ObjectEntity saved = repo.save(e);
+        ObjectEntity saved = objectRepo.save(e);
+
         return toDto(saved);
     }
 
+    public void createObjectsForFloor(Long floorId, List<ObjectDto> objects) {
+        if (objects == null) return;
+        for (ObjectDto obj : objects) {
+            ObjectRequest req = ObjectRequest.builder()
+                    .floorId(floorId)
+                    .x(obj.getX())
+                    .y(obj.getY())
+                    .type(obj.getType())
+                    .label(obj.getLabel())
+                    .build();
+            create(req);
+        }
+    }
+
     public ObjectDto get(Long id) {
-        ObjectEntity e = repo.findById(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, "Object not found"));
+        ObjectEntity e = objectRepo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Object not found"));
         return toDto(e);
     }
 
 
     public List<ObjectDto> listByFloor(Long floorId) {
-        return repo.findByFloorId(floorId).stream().map(this::toDto).collect(Collectors.toList());
+        return objectRepo.findByFloorId(floorId).stream().map(this::toDto).collect(Collectors.toList());
     }
 
     public List<ObjectDto> listByType(String type) {
-        return repo.findByTypeIgnoreCase(type).stream().map(this::toDto).collect(Collectors.toList());
+        return objectRepo.findByTypeIgnoreCase(type).stream().map(this::toDto).collect(Collectors.toList());
     }
 
     public void delete(Long id) {
-        repo.findById(id).orElseThrow(() ->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, "Object not found"));
-        repo.deleteById(id);
+        ObjectEntity e = objectRepo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Object not found"));
+        objectRepo.delete(e);
     }
 
     private ObjectDto toDto(ObjectEntity e) {
         return ObjectDto.builder()
                 .id(e.getId())
-                .floorId(e.getFloorId())
+                .floorId(e.getFloor().getId())
                 .x(e.getX())
                 .y(e.getY())
                 .type(e.getType())
