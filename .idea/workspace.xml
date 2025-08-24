@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b4b555b6-17bb-40d8-b651-29a6b87ccb69" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/MapServiceApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/controller/MapController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/dto/MapDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/FloorEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/FloorMapEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/OfficeEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/FloorMapRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/FloorRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/OfficeRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/service/MapService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/MapServiceApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/config/SecurityConfig.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/controller/MapController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/MapDto$MapDtoBuilder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/MapDto.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorEntity$FloorEntityBuilder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorEntity.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorMapEntity$FloorMapEntityBuilder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorMapEntity.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity$OfficeEntityBuilder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorMapRepository.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorRepository.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/OfficeRepository.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/MapService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uploads/1754936258585_maps.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uploads/1754940562453_План первого этажа" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="318ZQtSmNfgIKn3ry6OPMC7k2Un" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.MapServiceApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.restore.workspace.module": "true",
+    "last_opened_file_path": "C:/Users/danil/Downloads/map-service-postgres-refactor — копия — копия/src/main/java/org/example/mapservice",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия — копия\src\main\java\org\example\mapservice" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия — копия\deploy\files\map_service" />
+      <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия — копия\deploy\files" />
+      <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия — копия\deploy" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="MapServiceApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.mapservice.MapServiceApplication" />
+      <module name="map-service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.mapservice.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.MapServiceApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b4b555b6-17bb-40d8-b651-29a6b87ccb69" name="Changes" comment="" />
+      <created>1754907646945</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1754907646945</updated>
+    </task>
+    <servers />
+  </component>
+</project>
