@@ -1,20 +1,18 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/authdb
+    url: jdbc:postgresql://localhost:5432/mapdb
     username: postgres
     password: 1234
   jpa:
     hibernate:
-      ddl-auto: validate
-    show-sql: true
+      ddl-auto: update
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
 
 server:
-  port: 8080
+  port: 8081
 
 jwt:
   secret: "super_secret_key_that_should_be_long"
-  access-token-expiration: 1200       # 20 min
-  refresh-token-expiration: 2592000  # 30 days
