@@ -1,11 +1,12 @@
-package org.example.mapservice;
+package org.example;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MapServiceApplication {
+public class AuthServiceApplication {
+
     public static void main(String[] args) {
-        SpringApplication.run(MapServiceApplication.class, args);
+        SpringApplication.run(AuthServiceApplication.class, args);
     }
 }
