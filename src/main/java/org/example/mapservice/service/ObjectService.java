@@ -61,12 +61,10 @@ public class ObjectService {
         ObjectEntity entity = objectRepo.findById(dto.getId())
                 .orElseThrow(() -> new RuntimeException("Object not found: " + dto.getId()));
 
-        // обновляем поля
         if (dto.getX() != null) entity.setX(dto.getX());
         if (dto.getY() != null) entity.setY(dto.getY());
         if (dto.getType() != null) entity.setType(dto.getType());
         if (dto.getLabel() != null) entity.setLabel(dto.getLabel());
-        // добавь сюда все нужные поля
 
         entity = objectRepo.save(entity);
         return toDto(entity);
@@ -77,7 +75,6 @@ public class ObjectService {
                 .orElseThrow(() -> new NotFoundException("Object not found"));
         return toDto(e);
     }
-
 
     public List<ObjectDto> listByFloor(Long floorId) {
         return objectRepo.findByFloorId(floorId).stream().map(this::toDto).collect(Collectors.toList());

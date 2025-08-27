@@ -29,10 +29,8 @@ public class MapService {
 
     private final FloorMapRepository floorMapRepository;
     private final FloorRepository floorRepository;
-
     private final String storageDir = "uploads";
 
-    // Загрузка карты
     public MapDto uploadMap(Long floorId, MultipartFile file, BigDecimal scale, String name) throws IOException {
         FloorEntity floor = floorRepository.findById(floorId)
                 .orElseThrow(() -> new NotFoundException("Floor not found"));
@@ -60,15 +58,12 @@ public class MapService {
         floorMapRepository.save(entity);
         return mapToDto(entity);
     }
-
-    // Получить список карт по этажу
     public List<MapDto> listByFloor(Long floorId) {
         return floorMapRepository.findByFloor_Id(floorId).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
-    // Скачать файл карты
     public ResponseEntity<Resource> downloadMapResource(Long mapId) throws IOException {
         FloorMapEntity map = floorMapRepository.findById(mapId)
                 .orElseThrow(() -> new NotFoundException("Map not found"));
@@ -86,7 +81,6 @@ public class MapService {
                 .body(resource);
     }
 
-    // Удалить карту
     public void deleteMap(Long mapId) throws IOException {
         FloorMapEntity map = floorMapRepository.findById(mapId)
                 .orElseThrow(() -> new RuntimeException("Map not found"));
@@ -95,7 +89,6 @@ public class MapService {
         floorMapRepository.delete(map);
     }
 
-    // Маппинг Entity в DTO
     private MapDto mapToDto(FloorMapEntity e) {
         return MapDto.builder()
                 .id(e.getId())

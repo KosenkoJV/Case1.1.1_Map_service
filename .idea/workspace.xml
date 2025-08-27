@@ -5,41 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b4b555b6-17bb-40d8-b651-29a6b87ccb69" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/MapServiceApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/config/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/controller/MapController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/dto/MapDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/FloorEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/FloorMapEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/OfficeEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/FloorMapRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/FloorRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/OfficeRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/service/MapService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/MapServiceApplication.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/config/SecurityConfig.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/controller/MapController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/MapDto$MapDtoBuilder.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/MapDto.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorEntity$FloorEntityBuilder.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorEntity.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorMapEntity$FloorMapEntityBuilder.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/FloorMapEntity.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity$OfficeEntityBuilder.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorMapRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/OfficeRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/MapService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/1754936258585_maps.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/1754940562453_План первого этажа" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/dto/ObjectTypeDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/entity/ObjectTypeEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/repository/ObjectTypeRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/service/ObjectTypeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/mapservice/controller/MapController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/controller/MapController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/mapservice/service/OfficeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/mapservice/service/OfficeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/controller/MapController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/controller/MapController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/OfficeDto$OfficeDtoBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/OfficeDto$OfficeDtoBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/OfficeDto.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/dto/OfficeDto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity$OfficeEntityBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity$OfficeEntityBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/entity/OfficeEntity.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/repository/FloorRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/ObjectService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/ObjectService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/OfficeService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/mapservice/service/OfficeService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +52,8 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.restore.workspace.module": "true",
-    "last_opened_file_path": "C:/Users/danil/Downloads/map-service-postgres-refactor — копия — копия/src/main/java/org/example/mapservice",
+    "git-widget-placeholder": "backend",
+    "last_opened_file_path": "C:/Users/danil/Downloads/map-service-postgres-refactor — копия",
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0"
@@ -80,6 +61,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия" />
       <recent name="C:\Users\danil\Downloads\map-service-postgres-refactor — копия — копия\src\main\java\org\example\mapservice" />
     </key>
     <key name="MoveFile.RECENT_KEYS">

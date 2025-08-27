@@ -26,7 +26,6 @@ public class OfficeService {
     private final MapService mapService;
     private final FloorService floorService;
 
-    // Получение всех офисов с этажами в виде DTO
     public List<OfficeDto> getAllOffices() {
         List<OfficeEntity> entities = officeRepository.findAll();
         return entities.stream()
@@ -34,15 +33,12 @@ public class OfficeService {
                 .collect(Collectors.toList());
     }
 
-    // Создание офиса с этажами из DTO, возвращаем DTO
     public OfficeDto createOffice(OfficeDto request) {
-        // Создаём офис
         OfficeEntity office = new OfficeEntity();
         office.setName(request.getName());
         office.setAddress(request.getAddress());
         office = officeRepository.save(office);
 
-        // Создаём этажи и объекты
         List<FloorEntity> floors = new ArrayList<>();
         if (request.getFloors() != null) {
             for (FloorDto f : request.getFloors()) {
@@ -52,7 +48,6 @@ public class OfficeService {
                 floors.add(floor);
                 floor = floorRepository.save(floor);
 
-                // Сохраняем объекты этажа через ObjectService
                 objectService.createObjectsForFloor(floor.getId(), f.getObjects());
 
                 floors.add(floor);
@@ -74,38 +69,46 @@ public class OfficeService {
         OfficeEntity office = officeRepository.findById(officeId)
                 .orElseThrow(() -> new RuntimeException("Office not found"));
 
-        // === обновляем офис ===
         if (updatesDto.getName() != null) office.setName(updatesDto.getName());
         if (updatesDto.getAddress() != null) office.setAddress(updatesDto.getAddress());
         if (updatesDto.getDescription() != null) office.setDescription(updatesDto.getDescription());
 
-        // === синхронизация этажей ===
-        List<FloorEntity> newFloors = new ArrayList<>();
+        List<Long> incomingFloorIds = updatesDto.getFloors() == null
+                ? List.of()
+                : updatesDto.getFloors().stream()
+                .map(FloorDto::getId)
+                .filter(Objects::nonNull)
+                .toList();
 
+        List<FloorEntity> existingFloors = new ArrayList<>(office.getFloors());
+        for (FloorEntity existingFloor : existingFloors) {
+            if (existingFloor.getId() != null && !incomingFloorIds.contains(existingFloor.getId())) {
+
+                floorService.deleteFloorById(existingFloor.getId());
+                office.getFloors().remove(existingFloor);
+            }
+        }
+
+        List<FloorEntity> newFloors = new ArrayList<>();
         if (updatesDto.getFloors() != null) {
             for (FloorDto fDto : updatesDto.getFloors()) {
                 FloorEntity floor;
 
                 if (fDto.getId() != null) {
-                    // обновляем существующий этаж
                     floor = office.getFloors().stream()
                             .filter(fl -> fl.getId().equals(fDto.getId()))
                             .findFirst()
                             .orElseThrow(() -> new RuntimeException("Floor not found: " + fDto.getId()));
 
                     floor.setFloorNumber(fDto.getFloorNumber());
-
-                    //  синхронизация объектов через ObjectService
                     syncFloorObjects(floor.getId(), fDto.getObjects());
 
                 } else {
-                    // создаём новый этаж
                     floor = new FloorEntity();
                     floor.setFloorNumber(fDto.getFloorNumber());
                     floor.setOffice(office);
 
-                    floor = floorRepository.save(floor); // сохраняем, чтобы получить ID
-                    // создаём объекты для этого этажа
+                    floor = floorRepository.save(floor);
                     objectService.createObjectsForFloor(floor.getId(), fDto.getObjects());
                 }
 
@@ -113,21 +116,6 @@ public class OfficeService {
             }
         }
 
-        // === УДАЛЯЕМ этажи, которых нет в обновлении ===
-        List<Long> incomingIds = updatesDto.getFloors() != null
-                ? updatesDto.getFloors().stream()
-                .filter(f -> f.getId() != null)
-                .map(FloorDto::getId)
-                .toList()
-                : List.of();
-
-        for (FloorEntity existing : office.getFloors()) {
-            if (existing.getId() != null && !incomingIds.contains(existing.getId())) {
-                floorService.deleteFloorById(existing.getId()); // удаляем с картами и объектами
-            }
-        }
-
-        // заменяем список этажей
         office.getFloors().clear();
         office.getFloors().addAll(newFloors);
 
@@ -136,12 +124,12 @@ public class OfficeService {
         return toDto(office);
     }
 
+
     private void syncFloorObjects(Long floorId, List<ObjectDto> incomingObjects) {
         if (incomingObjects == null) return;
 
         List<ObjectDto> existing = objectService.listByFloor(floorId);
 
-        // Удаляем те, которых больше нет
         for (ObjectDto e : existing) {
             boolean stillExists = incomingObjects.stream()
                     .anyMatch(o -> o.getId() != null && o.getId().equals(e.getId()));
@@ -150,14 +138,13 @@ public class OfficeService {
             }
         }
 
-        // Добавляем или обновляем
         for (ObjectDto o : incomingObjects) {
-            o.setFloorId(floorId); // обязательно привязываем к этажу
+            o.setFloorId(floorId);
 
             if (o.getId() == null) {
-                objectService.create(o); // новый объект
+                objectService.create(o);
             } else {
-                objectService.update(o); // обновление существующего без смены id
+                objectService.update(o);
             }
         }
     }
@@ -166,10 +153,8 @@ public class OfficeService {
         OfficeEntity office = officeRepository.findById(officeId)
                 .orElseThrow(() -> new RuntimeException("Office not found"));
 
-        // Удаляем все этажи офиса
         if (office.getFloors() != null) {
             for (FloorEntity floor : office.getFloors()) {
-                // Удаляем все объекты этажа
                 objectService.listByFloor(floor.getId())
                         .forEach(obj -> objectService.delete(obj.getId()));
 
@@ -187,8 +172,6 @@ public class OfficeService {
         officeRepository.delete(office);
     }
 
-
-    // Создание отдельного этажа для существующего офиса
     public FloorDto createFloor(Long officeId, FloorEntity floor) {
         OfficeEntity office = officeRepository.findById(officeId)
                 .orElseThrow(() -> new RuntimeException("Office not found"));
@@ -201,14 +184,13 @@ public class OfficeService {
                 .build();
     }
 
-    // Преобразование OfficeEntity в OfficeDto с вложенными FloorDto
     private OfficeDto toDto(OfficeEntity office) {
         List<FloorDto> floorsDto = office.getFloors() == null ? List.of() :
                 office.getFloors().stream()
                         .map(floor -> FloorDto.builder()
                                 .id(floor.getId())
                                 .floorNumber(floor.getFloorNumber())
-                                .objects(objectService.listByFloor(floor.getId())) // подтягиваем объекты
+                                .objects(objectService.listByFloor(floor.getId()))
                                 .build())
                         .collect(Collectors.toList());
 

@@ -17,11 +17,9 @@ public class FloorService {
 
     @Transactional
     public void deleteFloorById(Long floorId) {
-        // удаляем все объекты этажа
         objectService.listByFloor(floorId)
                 .forEach(o -> objectService.delete(o.getId()));
 
-        // удаляем все карты этажа (и файлы на диске)
         mapService.listByFloor(floorId).forEach(m -> {
             try {
                 mapService.deleteMap(m.getId());
@@ -30,7 +28,6 @@ public class FloorService {
             }
         });
 
-        // удаляем сам этаж
         floorRepository.deleteById(floorId);
     }
 }

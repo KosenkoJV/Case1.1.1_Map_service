@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.mapservice.dto.*;
 import org.example.mapservice.entity.FloorEntity;
 import org.example.mapservice.service.MapService;
+import org.example.mapservice.service.ObjectTypeService;
 import org.example.mapservice.service.OfficeService;
 import org.example.mapservice.service.ObjectService;
 import org.springframework.core.io.Resource;
@@ -14,7 +15,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -24,6 +24,7 @@ public class MapController {
     private final OfficeService officeService;
     private final MapService mapService;
     private final ObjectService objectService;
+    private final ObjectTypeService objectTypeService;
 
     // ===== OFFICE =====
     @GetMapping("/offices")
@@ -112,6 +113,22 @@ public class MapController {
     @DeleteMapping("/objects/{id}")
     public ResponseEntity<Void> deleteObject(@PathVariable Long id) {
         objectService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/objectType")
+    public ResponseEntity<ObjectTypeDto> create(@RequestBody ObjectTypeDto dto) {
+        return ResponseEntity.ok(objectTypeService.create(dto));
+    }
+
+    @GetMapping("/objectType")
+    public ResponseEntity<List<ObjectTypeDto>> list() {
+        return ResponseEntity.ok(objectTypeService.listAll());
+    }
+
+    @DeleteMapping("/objectType/{id}")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        objectTypeService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }

@@ -12,9 +12,9 @@ import java.time.LocalDate;
 public class MapDto {
     private Long id;
     private Long floorId;
-    private String name;        // имя файла / название карты
+    private String name;
     private BigDecimal scale;
     private LocalDate uploadDate;
-    private String downloadUrl; // ссылка на скачивание файла
+    private String downloadUrl;
 }
 
