@@ -1,0 +1,95 @@
+API для работы с сервисом
+
+    POST Запросы
+
+
+Создание офиса
+Post http://localhost:8081/api/offices
+На выход получаешь officeId, name, address, description
+
+Создание этажа
+Post http://localhost:8081/api/office/{officeId}/floors
+На выход получаешь floorId, floorNumber, description
+
+
+Выгрузка карты
+Post http://localhost:8081/api/floors/{floorId}/maps/upload
+Через form-data
+name     text
+file          file
+
+Создание Обьекта
+Post http://localhost:8081/api/objects
+
+На выход получаешь все что ввел + id обьекта и дату создания
+
+Создание нового типа обьекта
+Post http://localhost:8081/api/objectType
+
+
+
+
+    GET Запросы
+
+
+Вывод всех офисов
+Get http://localhost:8081/api/offices
+Выводится информация про все офисы с вложенными этажамии и объектами
+
+
+Вывод офиса по id
+Get http://localhost:8081/api/offices/{officesId}
+Выводится информация про офис с этажами и объектами
+
+
+Загрузка карты по id
+Get http://localhost:8081/api/maps/{mapId}/download
+
+
+Просмотр информации о карте этажа
+Get http://localhost:8081/api/floors/{floorId}/maps
+
+
+Поиск обьекта по id
+Get http://localhost:8081/api/objects/{objectId}
+Поиск обьектов по этажу
+Get http://localhost:8081/api/objects/floor/{floorId}
+Выводится вся инфомация по всем обьектам которые привязаны к этажу
+
+
+Поиск обьектов по типу
+Get http://localhost:8081/api/objects/type/{type}
+Выводится вся инфомация по всем обьектам которые имеют указанный тип
+
+
+Выдача всех типов обьектов
+Get http://localhost:8081/api/objectType
+
+
+
+
+    PUTCH Запросы
+
+
+Изменение офиса по id
+Putch http://localhost:8081/api/offices/{officesId}
+Изменение данных офиса этажей и обьектов
+
+
+
+
+    DELETE Запросы
+
+
+Удаление офиса по id
+Delete http://localhost:8081/api/offices/{officesId}
+Удаляется офис вместе с этажами и обьектами которые связанны между собой
+
+Удаление карты по id
+Delete http://localhost:8081/api/maps/{mapId}
+
+Удаление обьекта по id
+Delete http://localhost:8081/api/objects/{objectId}
+
+Удаление типа обьекта по id
+Delete http://localhost:8081/api/objectType

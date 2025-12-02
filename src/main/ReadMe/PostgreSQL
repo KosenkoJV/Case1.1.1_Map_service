@@ -1,0 +1,58 @@
+Далее будет представлены скрипты для создания базы данных и таблиц необходимых для работы сервиса:
+
+CREATE TABLE office (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    address VARCHAR(255),
+    description TEXT
+);
+
+CREATE TABLE floor (
+    id BIGSERIAL PRIMARY KEY,
+    office_id BIGINT NOT NULL REFERENCES office(id) ON DELETE CASCADE,
+    floor_number INTEGER NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE objects (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL,
+    floor_id BIGINT NOT NULL REFERENCES floor(id) ON DELETE CASCADE,
+    label VARCHAR(255),
+    metadata JSONB,
+    type VARCHAR(100) NOT NULL,
+    x DOUBLE PRECISION NOT NULL,
+    y DOUBLE PRECISION NOT NULL
+);
+
+CREATE TABLE maps (
+    id BIGSERIAL PRIMARY KEY,
+    project_id BIGINT NOT NULL,
+    floor_id BIGINT NOT NULL REFERENCES floor(id) ON DELETE CASCADE,
+    file_name VARCHAR(255),
+    mime_type VARCHAR(100),
+    size BIGINT,
+    data BYTEA NOT NULL,
+    metadata TEXT,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    deleted BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE floor_map (
+    id BIGSERIAL PRIMARY KEY,
+    floor_id BIGINT NOT NULL REFERENCES floor(id) ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    mime_type VARCHAR(100),
+    size BIGINT,
+    data BYTEA,
+    scale NUMERIC(5,2),
+    upload_date DATE NOT NULL DEFAULT now(),
+    file_path VARCHAR(255) NOT NULL
+
+);
+
+CREATE TABLE object_type (
+    id VARCHAR(100) NOT NULL,
+        name VARCHAR(255) NOT NULL,
+        icon TEXT
+);
